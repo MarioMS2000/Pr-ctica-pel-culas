@@ -1,0 +1,119 @@
+<!--La estructura visual:
+
+formulario para añadir película
+
+filtro por género
+
+filtro por texto
+
+tabla de películas
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Películas</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>Gestión de Películas</h1>
+
+        <section class="card">
+            <h2 id="form-title">Añadir nueva película</h2>
+
+            <!--Crea un formulario para añadir una nueva película: título, año, descripción, url foto, género.-->
+            <form id="movie-form">
+                <div class="form-group">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Titanic"/>
+                    <small class="error" id="error-titulo"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="anio">Año</label>
+                    <input type="number" id="anio" name="anio" placeholder="1997" min="1800" max="2026"/>
+                    <small class="error" id="error-anio"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea name="descripcion" id="descripcion" rows="4" placeholder="Escribir aquí..."></textarea>
+                    <small class="error" id="error-descripcion"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="urlFoto">URL de la foto</label>
+                    <input type="url" id="urlFoto" name="urlFoto" placeholder="https://picsum.photos/id/1011/200/300">
+                    <small class="error" id="error-urlFoto"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="genero">Género</label>
+                    <select name="genero" id="genero">
+                        <!--Los géneros serán: terror, acción, comedia, romantica-->
+                        <option value="">-- Selecciona un género --</option>
+                        <option value="terror">Terror</option>
+                        <option value="accion">Acción</option>
+                        <option value="comedia">Comedia</option>
+                        <option value="romantica">Romántica</option>
+                    </select>
+                    <small class="error" id="error-genero"></small>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" id="submit-btn">Guardar película</button>
+                    <button type="button" id="cancel-edit-btn" class="secondary hidden">Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <!--Crear un filtro para mostrar las películas por género-->
+        <section class="card">
+            <h2>Filtros</h2>
+            <div class="form-group">
+                <label for="filter-genero">Filtrar por género</label>
+                <select id="filter-genero">
+                    <option value="todos">Todos</option>
+                    <option value="terror">Terror</option>
+                    <option value="accion">Acción</option>
+                    <option value="comedia">Comedia</option>
+                    <option value="romantica">Romántica</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filter-texto">Buscar por título</label>
+                <input type="text" id="filter-texto" placeholder="Escribe el nombre de una película">
+            </div>
+        </section>
+
+        <!--Mostrar todas las películas en una tabla. Usar etiquetas <table>,<tr>,<td><th>,etc...-->
+        <section class="card">
+            <h2>Listado de películas</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Título</th>
+                            <th>Año</th>
+                            <th>Descripción</th>
+                            <th>Género</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movies-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="./js/data.js"></script>
+    <script src="./js/validation.js"></script>
+</body>
+
+</html>
